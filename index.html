@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Eduardo Ugarte Álvarez: Robótica industrial, automatización e IA</title>
+  <meta name="description" content="Soy Eduardo Ugarte Álvarez, graduado en Ingeniería Robótica, estudiante del Máster en Robótica y Automatización en la UPM y actualmente en prácticas en Siemens Digital Industries tras mi etapa en BSP Sistemas Europa.">
+  <meta name="author" content="Eduardo Ugarte Álvarez">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Eduardo Ugarte Álvarez: Robótica industrial, automatización e IA">
+  <meta property="og:description" content="Graduado en Ingeniería Robótica, Máster en Robótica y Automatización (UPM) y prácticas en Siemens Digital Industries. Robótica industrial, PLCs, visión artificial e IA.">
+  <meta property="og:image" content="assets/nasa-space-apps-2026.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eduardo Ugarte Álvarez: Robótica industrial, automatización e IA">
+  <meta name="twitter:description" content="Robótica industrial, automatización, PLCs, visión artificial e IA.">
+  <meta name="twitter:image" content="assets/nasa-space-apps-2026.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%232997FF' stroke-opacity='0.65' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-weight='600' font-size='25' letter-spacing='-1' fill='%23F5F5F7'%3EEU%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        var root = document.documentElement;
+        root.classList.add('js-reveal', 'm-enter');
+        window.setTimeout(function () {
+          root.classList.add('m-enter-done');
+        }, 900);
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, "Segoe UI", sans-serif;
+      --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", sans-serif;
+
+      /* Dark surface tokens */
+      --dark-bg: #000000;
+      --dark-surface: #111113;
+      --dark-surface-2: #161617;
+      --dark-elevated: #1D1D1F;
+      --dark-ink: #F5F5F7;
+      --dark-ink-soft: #A1A1A6;
+      --dark-muted: #8E8E93;
+      --dark-line: rgba(255, 255, 255, 0.12);
+      --dark-line-strong: rgba(255, 255, 255, 0.24);
+      --dark-accent: #2997FF;
+
+      /* Light surface tokens */
+      --light-white: #FFFFFF;
+      --light-gray: #F5F5F7;
+      --light-ink: #1D1D1F;
+      --light-ink-soft: #424245;
+      --light-muted: #6E6E73;
+      --light-line: rgba(0, 0, 0, 0.10);
+      --light-line-strong: rgba(0, 0, 0, 0.22);
+      --light-accent: #0066CC;
+
+      /* Action blue */
+      --apple-blue: #0071E3;
+      --apple-blue-hover: #0077ED;
+
+      --nav: 52px;
+      --gut: clamp(20px, 5vw, 64px);
+      --wrap-max: 1120px;
+      --section-py: clamp(88px, 11vh, 148px);
+
+      --r-card: 24px;
+      --r-stage: 28px;
+      --r-pill: 980px;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-ui: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --t-fast: 180ms;
+      --t-reveal: 850ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(142, 142, 147, 0.35) transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-text);
+      font-size: 17px;
+      line-height: 1.58;
+      letter-spacing: -0.011em;
+      background-color: var(--dark-bg);
+      color: var(--dark-ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: rgba(0, 113, 227, 0.28);
+      color: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(142, 142, 147, 0.35);
+      border-radius: 999px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--dark-accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Unified layout container: equal edges from header to footer */
+    .wrap {
+      width: min(100% - 2 * var(--gut), var(--wrap-max));
+      margin-inline: auto;
+    }
+
+    /* Theme polarity tokens */
+    [data-theme="dark"] {
+      --bg: var(--dark-bg);
+      --surface: var(--dark-surface);
+      --surface-elevated: var(--dark-elevated);
+      --ink: var(--dark-ink);
+      --ink-soft: var(--dark-ink-soft);
+      --muted: var(--dark-muted);
+      --line: var(--dark-line);
+      --line-strong: var(--dark-line-strong);
+      --accent-link: var(--dark-accent);
+      background-color: var(--dark-bg);
+      color: var(--dark-ink);
+    }
+
+    [data-theme="light"] {
+      --bg: var(--light-white);
+      --surface: var(--light-gray);
+      --surface-elevated: var(--light-white);
+      --ink: var(--light-ink);
+      --ink-soft: var(--light-ink-soft);
+      --muted: var(--light-muted);
+      --line: var(--light-line);
+      --line-strong: var(--light-line-strong);
+      --accent-link: var(--light-accent);
+      background-color: var(--light-white);
+      color: var(--light-ink);
+    }
+
+    [data-theme="light"].band-gray {
+      --bg: var(--light-gray);
+      --surface: var(--light-white);
+      background-color: var(--light-gray);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 300;
+      padding: 10px 18px;
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-decoration: none;
+      border-radius: var(--r-pill);
+    }
+
+    .skip-link:focus {
+      left: var(--gut);
+    }
+
+    /* Adaptive frosted-glass sticky nav */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav);
+      z-index: 200;
+      transition: background-color 260ms var(--ease-ui), border-color 260ms var(--ease-ui), color 260ms var(--ease-ui);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .site-header.is-dark {
+      background-color: rgba(16, 16, 18, 0.80);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F5F7;
+      --hdr-ink: #F5F5F7;
+      --hdr-muted: rgba(245, 245, 247, 0.72);
+      --hdr-line: rgba(255, 255, 255, 0.14);
+      --hdr-drawer: rgba(0, 0, 0, 0.96);
+    }
+
+    .site-header.is-light {
+      background-color: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      color: #1D1D1F;
+      --hdr-ink: #1D1D1F;
+      --hdr-muted: rgba(29, 29, 31, 0.72);
+      --hdr-line: rgba(0, 0, 0, 0.12);
+      --hdr-drawer: rgba(255, 255, 255, 0.98);
+    }
+
+    .nav-wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      color: var(--hdr-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--hdr-line);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--hdr-ink);
+      transition: border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .brand:hover .brand-mark {
+        border-color: var(--dark-accent);
+        background-color: rgba(41, 151, 255, 0.12);
+      }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--hdr-muted);
+      white-space: nowrap;
+      transition: color var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover {
+        color: var(--hdr-ink);
+      }
+    }
+
+    .nav-links a[aria-current="true"] {
+      color: var(--hdr-ink);
+      font-weight: 500;
+    }
+
+    .nav-contact-mobile {
+      display: none;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
+      background-color: var(--apple-blue);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--t-fast) var(--ease-ui), transform var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-cta:hover {
+        background-color: var(--apple-blue-hover);
+      }
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--hdr-ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Buttons & inline text links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 24px;
+      border-radius: var(--r-pill);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background-color var(--t-fast) var(--ease-ui),
+        border-color var(--t-fast) var(--ease-ui),
+        color var(--t-fast) var(--ease-ui),
+        transform var(--t-fast) var(--ease-ui);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      transition: transform var(--t-fast) var(--ease-ui);
+    }
+
+    .btn--primary {
+      background-color: var(--apple-blue);
+      color: #FFFFFF;
+    }
+
+    .btn--ghost-dark {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #F5F5F7;
+    }
+
+    .btn--ghost-theme {
+      background-color: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn--primary:hover {
+        background-color: var(--apple-blue-hover);
+      }
+
+      .btn--ghost-dark:hover {
+        background-color: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.36);
+      }
+
+      .btn--ghost-theme:hover {
+        background-color: rgba(128, 128, 128, 0.09);
+      }
+
+      .btn:hover svg.m-arrow {
+        transform: translateX(3px);
+      }
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent-link);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      transition: color var(--t-fast) var(--ease-ui);
+    }
+
+    .link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--t-fast) var(--ease-ui);
+    }
+
+    .link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .link:hover svg {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    /* Sections & generous breathing room */
+    .section {
+      padding: var(--section-py) 0;
+      position: relative;
+    }
+
+    .section--full {
+      min-height: 85svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-head {
+      margin-bottom: clamp(40px, 5vw, 64px);
+      max-width: 70ch;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin: 18px 0 0;
+      font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+
+    /* Scroll reveal animations (progressive enhancement) */
+    html.js-reveal [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity var(--t-reveal) var(--ease) var(--delay, 0ms),
+        transform var(--t-reveal) var(--ease) var(--delay, 0ms);
+    }
+
+    html.js-reveal [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 1. HERO (DARK #000000) - Product as Hero */
+    .hero {
+      min-height: 100svh;
+      padding-top: calc(var(--nav) + clamp(36px, 6vh, 72px));
+      padding-bottom: clamp(64px, 8vh, 108px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      background-color: var(--dark-bg);
+      background-image: radial-gradient(
+        ellipse 72% 48% at 50% 62%,
+        rgba(41, 151, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.025) 45%,
+        transparent 75%
+      );
+    }
+
+    .hero-header {
+      text-align: center;
+      max-width: 860px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--dark-ink-soft);
+    }
+
+    .hero-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--dark-accent);
+      box-shadow: 0 0 10px rgba(41, 151, 255, 0.75);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.65rem, 6vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: #F5F5F7;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D2D2D7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      margin: 20px 0 0;
+      font-size: clamp(1.1rem, 1.8vw, 1.375rem);
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--dark-ink-soft);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 20px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-profiles {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding-left: 6px;
+    }
+
+    /* Hero entrance */
+    html.m-enter:not(.m-enter-done):not(.is-entered) .hero-enter-item {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    html.is-entered .hero-enter-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    }
+
+    html.is-entered .hero-enter-item.d-1 { transition-delay: 40ms; }
+    html.is-entered .hero-enter-item.d-2 { transition-delay: 110ms; }
+    html.is-entered .hero-enter-item.d-3 { transition-delay: 180ms; }
+    html.is-entered .hero-enter-item.d-4 { transition-delay: 250ms; }
+
+    html.m-enter:not(.m-enter-done):not(.is-entered) .hero-stage {
+      opacity: 0;
+      transform: translateY(20px) scale(0.988);
+    }
+
+    html.is-entered .hero-stage {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 900ms var(--ease) 220ms, transform 900ms var(--ease) 220ms;
+    }
+
+    /* Hero Product Showcase Stage */
+    .hero-stage {
+      margin-top: clamp(36px, 5vh, 56px);
+      background-color: var(--dark-surface);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-top-color: rgba(255, 255, 255, 0.24);
+      border-radius: var(--r-stage);
+      padding: clamp(22px, 3.2vw, 36px);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--dark-ink-soft);
+    }
+
+    .stage-year {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--dark-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .schematic-trace {
+      stroke-dasharray: 120;
+      stroke-dashoffset: 0;
+    }
+
+    html.m-enter:not(.is-entered) .schematic-trace {
+      stroke-dashoffset: 120;
+    }
+
+    html.is-entered .schematic-trace {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1100ms var(--ease) 360ms;
+    }
+
+    .pulse-dot {
+      animation: signalPulse 3.2s var(--ease-ui) infinite;
+    }
+
+    .pulse-dot--delay {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes signalPulse {
+      0% { opacity: 0; transform: translateX(0); }
+      18% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(36px); }
+    }
+
+    .hero-specs {
+      margin: 24px 0 0;
+      padding: 24px 0 0;
+      border-top: 1px solid var(--dark-line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 28px;
+    }
+
+    .hero-spec-item dt {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--dark-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-spec-item dd {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--dark-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-spec-item dd span {
+      color: var(--dark-ink-soft);
+      font-weight: 400;
+    }
+
+    /* 2. SOBRE MÍ (LIGHT #FFFFFF) */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px 36px;
+      align-items: start;
+    }
+
+    .about-heading-col {
+      grid-column: span 5;
+    }
+
+    .about-body-col {
+      grid-column: span 7;
+      display: grid;
+      gap: 20px;
+    }
+
+    .about-body-col p {
+      margin: 0;
+      font-size: clamp(1.0625rem, 1.35vw, 1.22rem);
+      line-height: 1.62;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+
+    .about-body-col p:first-child {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .about-body-col em {
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .about-facts {
+      margin-top: clamp(44px, 6vw, 72px);
+      padding-top: clamp(32px, 4vw, 48px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .fact-value {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-label {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 30ch;
+    }
+
+    /* 3. EXPERIENCIA (DARK #000000) */
+    .exp-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .exp-card {
+      background-color: var(--dark-surface);
+      border: 1px solid var(--dark-line);
+      border-radius: var(--r-card);
+      padding: clamp(26px, 3.6vw, 40px);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px 32px;
+      align-items: start;
+    }
+
+    .exp-meta {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-date-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exp-now {
+      color: var(--dark-accent);
+      font-weight: 600;
+    }
+
+    .exp-org {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--dark-ink);
+    }
+
+    .exp-body {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exp-role {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      line-height: 1.2;
+      letter-spacing: -0.022em;
+      color: var(--dark-ink);
+    }
+
+    .dash-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--dark-ink-soft);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .dash-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .dash-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.78em;
+      width: 9px;
+      height: 1.5px;
+      background-color: var(--dark-accent);
+    }
+
+    .dash-list em {
+      color: var(--dark-ink);
+      font-style: italic;
+    }
+
+    /* 4. PROYECTOS, HACKATHONS Y PREMIOS (LIGHT #F5F5F7) */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--r-pill);
+      background-color: rgba(0, 0, 0, 0.05);
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: var(--light-ink-soft);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--t-fast) var(--ease-ui), color var(--t-fast) var(--ease-ui), box-shadow var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filter-btn:hover {
+        color: var(--light-ink);
+      }
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--light-white);
+      color: var(--light-ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .showcase-list {
+      display: grid;
+      gap: 28px;
+    }
+
+    .showcase-list[hidden],
+    .projects-grid[hidden],
+    .project-item[hidden] {
+      display: none !important;
+    }
+
+    .showcase-list[hidden] + .projects-grid {
+      margin-top: 0;
+    }
+
+    .bento-feature {
+      background-color: var(--light-white);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--r-stage);
+      padding: clamp(26px, 4vw, 48px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px 36px;
+      align-items: center;
+    }
+
+    .bento-feature--dark {
+      background-color: var(--dark-surface);
+      border-color: var(--dark-line);
+      color: var(--dark-ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+    }
+
+    .case-text {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .case-media {
+      grid-column: span 6;
+      margin: 0;
+    }
+
+    .band-head {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .band-body {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .case-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .case-badge {
+      color: var(--light-accent);
+      font-weight: 600;
+    }
+
+    .bento-feature--dark .case-badge {
+      color: var(--dark-accent);
+    }
+
+    .case-date {
+      color: var(--light-muted);
+    }
+
+    .bento-feature--dark .case-date {
+      color: var(--dark-muted);
+    }
+
+    .case-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--light-ink);
+    }
+
+    .bento-feature--dark .case-title {
+      color: var(--dark-ink);
+    }
+
+    .case-desc {
+      margin: 0;
+      color: var(--light-ink-soft);
+      font-size: 1rem;
+      line-height: 1.62;
+      max-width: 56ch;
+    }
+
+    .bento-feature--dark .case-desc {
+      color: var(--dark-ink-soft);
+    }
+
+    .case-desc strong,
+    .case-desc em {
+      color: var(--light-ink);
+    }
+
+    .case-desc strong {
+      font-weight: 600;
+    }
+
+    .bento-feature--dark .case-desc em {
+      color: var(--dark-ink);
+    }
+
+    .case-team {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--light-muted);
+      max-width: 56ch;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+    }
+
+    .tag-chip {
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      background-color: var(--light-gray);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      color: var(--light-ink-soft);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .bento-feature--dark .tag-chip {
+      background-color: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.10);
+      color: var(--dark-ink-soft);
+    }
+
+    .case-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      padding-top: 6px;
+    }
+
+    /* Photo frame without caption */
+    .media-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: var(--light-gray);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .media-frame.ratio-3-2 {
+      aspect-ratio: 3 / 2;
+    }
+
+    .media-frame.ratio-4-3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 600ms var(--ease);
+    }
+
+    /* Crop out lateral black pillarboxes of premios-impulso-2025.jpg in 4:3 */
+    .media-frame--crop-bars img {
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.06);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .bento-feature:hover .media-frame:not(.media-frame--crop-bars) img {
+        transform: scale(1.025);
+      }
+
+      .bento-feature:hover .media-frame--crop-bars img {
+        transform: scale(1.09);
+      }
+    }
+
+    /* picture-develops reveal on IGNIS-SI main photograph */
+    .media-frame[data-develop] img {
+      filter: grayscale(0.65) contrast(0.94) brightness(0.92);
+      transform: scale(1.03);
+      transition: filter 1300ms var(--ease), transform 1300ms var(--ease);
+    }
+
+    .media-frame[data-develop="done"] img {
+      filter: none;
+      transform: scale(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .bento-feature:hover .media-frame[data-develop="done"] img {
+        transform: scale(1.025);
+      }
+    }
+
+    /* Secondary 2x2 Bento Grid */
+    .projects-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .proj-card {
+      background-color: var(--light-white);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--r-card);
+      padding: clamp(24px, 3vw, 32px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.035);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--t-fast) var(--ease-ui), box-shadow var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .proj-card.is-linked:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.07);
+      }
+    }
+
+    .proj-card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.32rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--light-ink);
+    }
+
+    .proj-card-desc {
+      margin: 0;
+      color: var(--light-ink-soft);
+      font-size: 0.97rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .proj-card-desc em {
+      color: var(--light-ink);
+      font-style: italic;
+    }
+
+    .proj-card-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--light-line);
+    }
+
+    .github-note {
+      margin-top: 28px;
+      padding: 20px 26px;
+      border-radius: 18px;
+      background-color: var(--light-white);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      color: var(--light-ink-soft);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .github-note p {
+      margin: 0;
+    }
+
+    /* 5. FORMACIÓN E IDIOMAS (DARK #000000) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px 36px;
+      align-items: start;
+    }
+
+    .split-aside {
+      grid-column: span 4;
+    }
+
+    .split-content {
+      grid-column: span 8;
+    }
+
+    .edu-ledger {
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .edu-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 12px 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--dark-line);
+      align-items: start;
+    }
+
+    .edu-degree {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.32rem;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--dark-ink);
+    }
+
+    .edu-school {
+      margin: 4px 0 0;
+      color: var(--dark-accent);
+      font-size: 0.97rem;
+      font-weight: 500;
+    }
+
+    .edu-detail {
+      margin: 10px 0 0;
+      color: var(--dark-ink-soft);
+      font-size: 0.97rem;
+      line-height: 1.6;
+      max-width: 54ch;
+    }
+
+    .edu-detail em {
+      color: var(--dark-ink);
+      font-style: italic;
+    }
+
+    .edu-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edu-date {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--dark-muted);
+    }
+
+    .edu-grade {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--dark-ink);
+    }
+
+    .lang-inline {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 440px;
+    }
+
+    .lang-item {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--dark-line);
+      background-color: var(--dark-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-name {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--dark-ink);
+    }
+
+    .lang-level {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark-accent);
+    }
+
+    /* 6. CERTIFICADOS (LIGHT #FFFFFF) */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .cert-card {
+      background-color: var(--light-gray);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--r-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--t-fast) var(--ease-ui), box-shadow var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cert-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    .cert-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cert-media-link {
+      display: block;
+      text-decoration: none;
+      cursor: zoom-in;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: var(--light-white);
+      aspect-ratio: 4 / 3;
+      padding: 14px;
+      transition: border-color var(--t-fast) var(--ease-ui);
+    }
+
+    .cert-media-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .cert-media-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 600ms var(--ease);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cert-media-link:hover {
+        border-color: var(--light-accent);
+      }
+
+      .cert-media-link:hover .cert-media-frame img {
+        transform: scale(1.03);
+      }
+    }
+
+    .cert-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cert-scope {
+      color: var(--light-accent);
+      font-weight: 600;
+    }
+
+    .cert-date {
+      color: var(--light-muted);
+    }
+
+    .cert-title {
+      margin: 6px 0 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--light-ink);
+    }
+
+    .cert-issuer {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--light-muted);
+    }
+
+    .cert-detail {
+      margin: 10px 0 0;
+      font-size: 0.93rem;
+      line-height: 1.56;
+      color: var(--light-ink-soft);
+    }
+
+    .cert-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--light-line);
+    }
+
+    .cert-ledger-row {
+      margin-top: 24px;
+      padding: 24px 28px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--r-card);
+      background-color: var(--light-gray);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 14px 24px;
+      align-items: center;
+    }
+
+    .cert-ledger-note {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--light-muted);
+    }
+
+    /* 7. HERRAMIENTAS Y STACK TÉCNICO (DARK #000000) */
+    .stack-matrix {
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px 32px;
+      padding: clamp(28px, 3.6vw, 40px) 0;
+      border-bottom: 1px solid var(--dark-line);
+      align-items: start;
+    }
+
+    .stack-name {
+      grid-column: span 4;
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.28rem;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--dark-ink);
+    }
+
+    .stack-items {
+      grid-column: span 8;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .stack-pill {
+      padding: 7px 15px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--dark-line);
+      background-color: var(--dark-surface);
+      color: var(--dark-ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stack-pill:hover {
+        border-color: var(--dark-accent);
+        background-color: var(--dark-elevated);
+      }
+    }
+
+    .stack-prose {
+      margin: 0;
+      color: var(--dark-ink-soft);
+      font-size: 1rem;
+      line-height: 1.66;
+      max-width: 62ch;
+    }
+
+    /* 8. CONTACTO Y FOOTER (LIGHT #F5F5F7) */
+    .closing {
+      padding-top: var(--section-py);
+      padding-bottom: clamp(44px, 5vw, 72px);
+      background-color: var(--light-gray);
+      color: var(--light-ink);
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px 36px;
+      align-items: start;
+      padding-bottom: clamp(48px, 6vw, 76px);
+    }
+
+    .closing-copy {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .closing-copy h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.032em;
+      color: var(--light-ink);
+    }
+
+    .closing-copy p {
+      margin: 0;
+      color: var(--light-ink-soft);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 42ch;
+    }
+
+    .copy-feedback {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--light-accent);
+    }
+
+    .closing-channels {
+      grid-column: span 7;
+      background-color: var(--light-white);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--r-card);
+      padding: 8px clamp(20px, 3vw, 32px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
+    }
+
+    .channel-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--light-line);
+    }
+
+    .channel-row:last-child {
+      border-bottom: none;
+    }
+
+    .channel-row--link {
+      text-decoration: none;
+    }
+
+    .channel-row-meta,
+    .channel-link {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .channel-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--light-muted);
+    }
+
+    .channel-value {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.06rem, 1.5vw, 1.25rem);
+      color: var(--light-ink);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      transition: color var(--t-fast) var(--ease-ui);
+    }
+
+    .channel-row-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--light-accent);
+    }
+
+    .channel-row-cta svg {
+      width: 15px;
+      height: 15px;
+      transition: transform var(--t-fast) var(--ease-ui);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .channel-link:hover .channel-value,
+      .channel-row--link:hover .channel-value {
+        color: var(--light-accent);
+      }
+
+      .channel-row--link:hover .channel-row-cta svg {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    .channel-action {
+      min-height: 40px;
+      padding: 8px 18px;
+      font-size: 0.875rem;
+    }
+
+    .footer-meta {
+      padding-top: 24px;
+      border-top: 1px solid var(--light-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      color: var(--light-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Accessible certificate lightbox */
+    .lightbox-dialog {
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--r-card);
+      background: #111113;
+      color: #F5F5F7;
+      max-width: min(920px, 92vw);
+      max-height: 90vh;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .lightbox-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.82);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 14px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: #161617;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: #F5F5F7;
+    }
+
+    .lightbox-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-controls .link {
+      color: var(--dark-accent);
+    }
+
+    .lightbox-close {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #F5F5F7;
+      cursor: pointer;
+      transition: border-color var(--t-fast) var(--ease-ui), background-color var(--t-fast) var(--ease-ui);
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--dark-accent);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-stage {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      max-height: calc(90vh - 76px);
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(90vh - 116px);
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Responsive tablet & mobile */
+    @media (max-width: 1023px) {
+      .hero-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-heading-col,
+      .about-body-col,
+      .exp-meta,
+      .exp-body,
+      .case-text,
+      .case-media,
+      .band-head,
+      .band-body,
+      .split-aside,
+      .split-content,
+      .stack-name,
+      .stack-items,
+      .closing-copy,
+      .closing-channels {
+        grid-column: 1 / -1;
+      }
+
+      .about-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .edu-row,
+      .cert-ledger-row {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-aside,
+      .cert-ledger-note {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 16px var(--gut) 32px;
+        background-color: var(--hdr-drawer);
+        border-top: 1px solid var(--hdr-line);
+        display: none;
+        overflow-y: auto;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid var(--hdr-line);
+      }
+
+      .nav-links a {
+        width: 100%;
+        min-height: 56px;
+        font-size: 1.12rem;
+        color: var(--hdr-ink);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--nav) + 36px);
+      }
+
+      .hero-header {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .hero-buttons {
+        width: 100%;
+      }
+
+      .hero-buttons .btn {
+        flex: 1 1 100%;
+      }
+
+      .hero-specs,
+      .about-facts,
+      .projects-grid,
+      .cert-grid,
+      .lang-inline {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-contact-mobile {
+        display: list-item;
+      }
+
+      .filter-bar {
+        display: flex;
+        border-radius: 18px;
+      }
+
+      .filter-btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      html.js-reveal [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .media-frame[data-develop] img {
+        filter: none !important;
+        transform: none !important;
+      }
+
+      .schematic-trace {
+        stroke-dashoffset: 0 !important;
+      }
+
+      .pulse-dot {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header is-dark" id="site-header">
+    <div class="wrap nav-wrap">
+      <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+      <a class="brand" href="#perfil" aria-label="Inicio, Eduardo Ugarte Álvarez">
+        <span class="brand-mark" aria-hidden="true">EU</span>
+        <span>Eduardo Ugarte</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Navegación principal">
+          <ul id="menu-principal" class="nav-links">
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#formacion">Formación</a></li>
+            <li><a href="#certificados">Certificados</a></li>
+            <li><a href="#herramientas">Herramientas</a></li>
+            <li class="nav-contact-mobile"><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <a class="nav-cta" href="#contacto">Contacto</a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. Hero / Producto como héroe (Oscuro) -->
+    <section id="perfil" class="hero" data-theme="dark" data-enter>
+      <div class="wrap">
+        <div class="hero-header">
+          <p class="hero-status hero-enter-item d-1">
+            <span class="hero-status-dot" aria-hidden="true"></span>
+            <span>En prácticas en Siemens Digital Industries, Madrid</span>
+          </p>
+
+          <h1 class="hero-enter-item d-2">Eduardo Ugarte Álvarez</h1>
+
+          <p class="hero-lead hero-enter-item d-3">
+            Graduado en Ingeniería Robótica, estudiante del Máster en Robótica y Automatización en la UPM y en prácticas en Siemens Digital Industries.
+          </p>
+
+          <div class="hero-actions hero-enter-item d-4">
+            <div class="hero-buttons">
+              <a class="btn btn--primary" href="#proyectos">
+                Ver proyectos y premios
+                <svg class="m-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a class="btn btn--ghost-dark" href="#contacto">Contacto</a>
+            </div>
+
+            <div class="hero-profiles">
+              <a
+                class="link"
+                href="https://github.com/eduardougartealvarez-sketch"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a
+                class="link"
+                href="https://www.linkedin.com/in/eduardo-ugarte-%C3%A1lvarez-637906334"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-stage" aria-label="Arquitectura de trabajo y resumen técnico">
+          <div class="stage-head">
+            <span class="stage-title">Arquitectura de trabajo</span>
+            <span class="stage-year">2026</span>
+          </div>
+
+          <svg
+            class="schematic-svg"
+            viewBox="0 0 960 190"
+            fill="none"
+            role="img"
+            aria-label="Flujo técnico: percepción con YOLO, VLM y LLM hacia control en TIA Portal, TwinCAT y PID, y actuación en ABB, Fanuc y UAV"
+          >
+            <defs>
+              <pattern id="apple-grid-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="0.9" fill="#FFFFFF" fill-opacity="0.10" />
+              </pattern>
+            </defs>
+
+            <rect x="0.5" y="0.5" width="959" height="189" rx="16" fill="url(#apple-grid-dots)" stroke="#FFFFFF" stroke-opacity="0.10" />
+
+            <!-- Flow paths -->
+            <path class="schematic-trace" d="M294 95 H342" stroke="#2997FF" stroke-width="1.75" />
+            <path class="schematic-trace" d="M618 95 H666" stroke="#2997FF" stroke-width="1.75" />
+            <circle class="pulse-dot" cx="300" cy="95" r="3" fill="#2997FF" />
+            <circle class="pulse-dot pulse-dot--delay" cx="624" cy="95" r="3" fill="#2997FF" />
+            <circle cx="342" cy="95" r="3.5" fill="#2997FF" />
+            <circle cx="666" cy="95" r="3.5" fill="#2997FF" />
+
+            <!-- Node 1 -->
+            <rect x="24" y="28" width="270" height="134" rx="14" fill="#000000" stroke="#FFFFFF" stroke-opacity="0.16" />
+            <text x="48" y="64" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="14" font-weight="500">Percepción e IA</text>
+            <text x="48" y="102" fill="#F5F5F7" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="22" font-weight="600">YOLO / VLM</text>
+            <text x="48" y="134" fill="#A1A1A6" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="15">LLM y aprendizaje por refuerzo</text>
+
+            <!-- Node 2 -->
+            <rect x="342" y="28" width="276" height="134" rx="14" fill="#000000" stroke="#2997FF" stroke-opacity="0.55" />
+            <text x="366" y="64" fill="#2997FF" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="14" font-weight="500">Lógica y control</text>
+            <text x="366" y="102" fill="#F5F5F7" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="22" font-weight="600">TIA / TwinCAT</text>
+            <text x="366" y="134" fill="#A1A1A6" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="15">PLCs y lazo PID</text>
+
+            <!-- Node 3 -->
+            <rect x="666" y="28" width="270" height="134" rx="14" fill="#000000" stroke="#FFFFFF" stroke-opacity="0.16" />
+            <text x="690" y="64" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="14" font-weight="500">Célula y robot</text>
+            <text x="690" y="102" fill="#F5F5F7" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="22" font-weight="600">ABB / Fanuc</text>
+            <text x="690" y="134" fill="#A1A1A6" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="15">TCP, fuerza y UAV</text>
+          </svg>
+
+          <dl class="hero-specs">
+            <div class="hero-spec-item">
+              <dt>Ubicación</dt>
+              <dd>Ampuero (Cantabria) y Madrid</dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt>Actualidad</dt>
+              <dd>Siemens Digital Industries, <span>Automatización e Industria 4.0</span></dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt>Máster</dt>
+              <dd>Robótica y Automatización, <span>UPM (2026 – Presente)</span></dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt>Grado</dt>
+              <dd>Ingeniería Robótica, <span>UA (7,45/10, 2021 – 2026)</span></dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt>Premios 2026</dt>
+              <dd>NASA Space Apps Madrid <span>(Global Nominees) y Hack the Factory</span></dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt>Idiomas</dt>
+              <dd>Castellano nativo e Inglés C1 <span>(Cambridge, jun. 2026)</span></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Sobre mí (Claro #FFFFFF) -->
+    <section id="sobre-mi" class="section section--full" data-theme="light">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-heading-col" data-reveal>
+            <h2 class="section-title">De la célula industrial a la inteligencia artificial.</h2>
+          </div>
+
+          <div class="about-body-col" data-reveal style="--delay: 90ms;">
+            <p>
+              Soy de Ampuero (Cantabria) y actualmente vivo en Madrid mientras curso el Máster en Robótica y Automatización en la Universidad Politécnica de Madrid (UPM).
+            </p>
+            <p>
+              Desde el 3 de noviembre de 2026 estoy haciendo prácticas en Siemens Digital Industries en automatización industrial e Industria 4.0, plaza a la que accedí tras ganar en septiembre el hackathon <em>Hack the Factory</em> en Tres Cantos. Antes trabajé en BSP Sistemas Europa programando robots industriales ABB y Fanuc, PLCs Beckhoff y Siemens y sistemas de visión artificial en Python con YOLO.
+            </p>
+            <p>
+              También trabajo en visión por computador, aprendizaje por refuerzo y en la aplicación de modelos LLM y VLM al control de robots y búsqueda semántica.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-facts" data-reveal style="--delay: 140ms;">
+          <div>
+            <p class="fact-value">3 nov. 2026</p>
+            <p class="fact-label">Inicio de prácticas en Siemens Digital Industries en Madrid, Automatización e Industria 4.0.</p>
+          </div>
+          <div>
+            <p class="fact-value">10 robots ABB</p>
+            <p class="fact-label">Intervención en célula principal, calibración de sensores de fuerza, TCPs y ajuste PID en BSP Sistemas Europa.</p>
+          </div>
+          <div>
+            <p class="fact-value">7,45 / 10</p>
+            <p class="fact-label">Nota media del Grado en Ingeniería Robótica en la Universidad de Alicante (2021 – 2026).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Experiencia (Oscuro #000000) -->
+    <section id="experiencia" class="section section--full" data-theme="dark">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Experiencia</h2>
+          <p class="section-lead">
+            Experiencia en planta con células robotizadas, PLCs, visión artificial y mi etapa actual de prácticas en automatización industrial.
+          </p>
+        </div>
+
+        <div class="exp-stack">
+          <article class="exp-card" data-reveal>
+            <div class="exp-meta">
+              <div class="exp-date-line">
+                <span class="exp-now">Actualidad</span>
+                <span>3 nov. 2026 – Presente</span>
+              </div>
+              <p class="exp-org">Siemens Digital Industries, Madrid (gestión vía Talentoteca / FUE)</p>
+            </div>
+            <div class="exp-body">
+              <h3 class="exp-role">Prácticas en Automatización Industrial / Industria 4.0</h3>
+              <ul class="dash-list">
+                <li>Me incorporé el 3 de noviembre de 2026 tras ganar el Siemens Industrial Hackathon <em>Hack the Factory</em> el 24 de septiembre de 2026 en Tres Cantos, que formaba parte del proceso de selección.</li>
+                <li>Completé la formación oficial SITRAIN TIA Portal Programación 1 (TIA-PRO1) con certificado en noviembre de 2026.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card" data-reveal style="--delay: 80ms;">
+            <div class="exp-meta">
+              <div class="exp-date-line">
+                <span>2025 – 2026</span>
+              </div>
+              <p class="exp-org">BSP Sistemas Europa S.L.</p>
+            </div>
+            <div class="exp-body">
+              <h3 class="exp-role">Programador de Automatización</h3>
+              <ul class="dash-list">
+                <li>Programé y puse en marcha robots industriales ABB (RAPID y RobotStudio) y Fanuc.</li>
+                <li>Desarrollé y optimicé lógica de control en PLCs Beckhoff (TwinCAT) y Siemens.</li>
+                <li>Implementé sistemas de visión artificial en Python con YOLO para detectar errores y clasificar piezas en tiempo real.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card" data-reveal style="--delay: 140ms;">
+            <div class="exp-meta">
+              <div class="exp-date-line">
+                <span>Jul. 2025 – Ago. 2025</span>
+              </div>
+              <p class="exp-org">BSP Sistemas Europa S.L.</p>
+            </div>
+            <div class="exp-body">
+              <h3 class="exp-role">Prácticas Externas</h3>
+              <ul class="dash-list">
+                <li>Intervine en la célula principal de 10 robots ABB.</li>
+                <li>Ajusté trayectorias complejas y calibré sensores de fuerza y TCPs.</li>
+                <li>Corregí oscilaciones en motores reales mediante ajuste de parámetros PID.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Proyectos, hackathons y premios (Claro #F5F5F7) -->
+    <section id="proyectos" class="section band-gray" data-theme="light">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Proyectos, hackathons y premios</h2>
+          <p class="section-lead">
+            Hackathons recientes, un premio de emprendimiento en la Universidad de Alicante, Trabajo de Fin de Grado y trabajos del Máster en la UPM.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría" data-reveal>
+          <button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos (7)</button>
+          <button class="filter-btn" type="button" data-filter="premios" aria-pressed="false">Hackathons y premios (3)</button>
+          <button class="filter-btn" type="button" data-filter="master" aria-pressed="false">Máster UPM (2)</button>
+          <button class="filter-btn" type="button" data-filter="grado" aria-pressed="false">Grado y otros (2)</button>
+        </div>
+
+        <div class="showcase-list" id="projects-showcase">
+          <article class="bento-feature project-item" data-category="premios" data-reveal>
+            <div class="case-text">
+              <div class="case-meta-row">
+                <span class="case-badge">Ganadores Madrid, Global Nominees</span>
+                <span class="case-date">NASA Space Apps Challenge Madrid 2026, 48 h</span>
+              </div>
+              <h3 class="case-title">IGNIS-SI: Reto «Flame in Freefall»</h3>
+              <p class="case-desc">
+                Ganamos la edición de Madrid (organizada con la Escuela Municipal de Talento Digital) y pasamos como <em>Global Nominees</em> a la fase internacional. Construimos una plataforma interactiva y gemelo digital 3D a partir de los experimentos de combustión en microgravedad de la NASA (base de datos PSI), con simulador 3D de llamas en tiempo real, detección de llamas por visión por computador/CNN (YOLO) e indexación semántica mediante VLM y LLM local para buscar en lenguaje natural.
+              </p>
+              <p class="case-team">
+                Equipo: Eduardo Ugarte Álvarez, Belén Corvillo Guerra, Víctor Gil y Mario Rodríguez Barrera.
+              </p>
+              <ul class="tag-row" aria-label="Tecnologías de IGNIS-SI">
+                <li class="tag-chip">Gemelo digital 3D</li>
+                <li class="tag-chip">NASA PSI</li>
+                <li class="tag-chip">YOLO / CNN</li>
+                <li class="tag-chip">VLM + LLM local</li>
+              </ul>
+              <div class="case-links">
+                <a class="link" href="https://lnkd.in/eD6iTyRW" target="_blank" rel="noopener noreferrer">
+                  Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <a class="link" href="https://lnkd.in/eDW-ZhtF" target="_blank" rel="noopener noreferrer">
+                  Código
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <a class="link" href="https://lnkd.in/e7YMyYhV" target="_blank" rel="noopener noreferrer">
+                  Vídeo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <a class="link" href="https://lnkd.in/e5K2cSA9" target="_blank" rel="noopener noreferrer">
+                  Repositorio
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="case-media">
+              <div class="media-frame ratio-3-2" data-develop>
+                <img
+                  src="assets/nasa-space-apps-2026.jpg"
+                  alt="Con el equipo de IGNIS-SI tras ganar el NASA Space Apps Challenge Madrid 2026 en la Escuela Municipal de Talento Digital"
+                  width="2966"
+                  height="1978"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-feature bento-feature--dark project-item" data-category="premios" data-reveal>
+            <div class="band-head">
+              <div class="case-meta-row">
+                <span class="case-badge">Ganadores</span>
+                <span class="case-date">24 sep. 2026, Tres Cantos, 6 h</span>
+              </div>
+              <h3 class="case-title">Hack the Factory: Siemens Industrial Hackathon</h3>
+            </div>
+            <div class="band-body">
+              <p class="case-desc">
+                Hackathon industrial de 6 horas en equipo junto a Víctor Gil y Brais, resolviendo tres retos de Industria 4.0: <em>Automation &amp; AI</em>, <em>Industrial Edge</em> e <em>Industrial Cybersecurity</em>. El evento formaba parte del proceso de selección para las prácticas en Siemens Digital Industries.
+              </p>
+              <ul class="tag-row" aria-label="Retos del hackathon">
+                <li class="tag-chip">Automation &amp; AI</li>
+                <li class="tag-chip">Industrial Edge</li>
+                <li class="tag-chip">Industrial Cybersecurity</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-feature project-item" data-category="premios" data-reveal>
+            <div class="case-text">
+              <div class="case-meta-row">
+                <span class="case-badge">Premios Impulso 2025, Startup</span>
+                <span class="case-date">Universidad de Alicante, jun. 2025</span>
+              </div>
+              <h3 class="case-title">Constelación Lambda: Premios Impulso 2025 (Startup)</h3>
+              <p class="case-desc">
+                Con el equipo de <strong>Constelación Lambda</strong> recibimos 2.000 € en la modalidad Startup de los Premios Impulso 2025 de la Universidad de Alicante (12 de junio de 2025). La propuesta consistía en un servicio para recintos con gran afluencia de público que fusiona datos en tiempo real para optimizar la gestión del evento, aumentar la seguridad y generar analíticas posteriores con recomendaciones.
+              </p>
+              <ul class="tag-row" aria-label="Etiquetas de Constelación Lambda">
+                <li class="tag-chip">Modalidad Startup</li>
+                <li class="tag-chip">Fusión de datos en tiempo real</li>
+                <li class="tag-chip">Analítica y seguridad de eventos</li>
+                <li class="tag-chip">Universidad de Alicante</li>
+              </ul>
+              <div class="case-links">
+                <a class="link" href="https://web.ua.es/es/actualidad-universitaria/2025/junio2025/9-15/la-ua-premia-con-mas-de-50.000-euros-los-quince-mejores-proyectos-empresariales-promovidos-por-la-comunidad-universitaria.html" target="_blank" rel="noopener noreferrer">
+                  Noticia en la UA
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="case-media">
+              <div class="media-frame ratio-4-3 media-frame--crop-bars">
+                <img
+                  src="assets/premios-impulso-2025.jpg"
+                  alt="Con el equipo de Constelación Lambda recogiendo el premio en la gala de los Premios Impulso 2025 en la Universidad de Alicante"
+                  width="2772"
+                  height="1240"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-grid" id="projects-grid-secondary">
+          <article class="proj-card is-linked project-item" data-category="grado" data-reveal>
+            <div class="case-meta-row">
+              <span class="case-badge">TFG, Grupo RoViT</span>
+              <span class="case-date">Universidad de Alicante</span>
+            </div>
+            <h3 class="proj-card-title">Robot Control Using LLMs</h3>
+            <p class="proj-card-desc">
+              Trabajo de Fin de Grado desarrollado con el grupo RoViT (<em>Robotics, Vision and Intelligent Technologies</em>). Implementé el control de un dron autónomo en interiores simulados a partir de instrucciones en lenguaje natural mediante una arquitectura híbrida de VLM y máquina de estados finitos, comparando modelos de IA y métodos de navegación.
+            </p>
+            <ul class="tag-row" aria-label="Tecnologías del TFG">
+              <li class="tag-chip">UAV / Drones</li>
+              <li class="tag-chip">LLM / VLM</li>
+              <li class="tag-chip">Máquina de estados</li>
+              <li class="tag-chip">RoViT</li>
+            </ul>
+            <div class="proj-card-foot">
+              <a class="link" href="https://lnkd.in/eyC3vzZB" target="_blank" rel="noopener noreferrer">
+                Vídeo de demostración
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="proj-card project-item" data-category="master" data-reveal style="--delay: 80ms;">
+            <div class="case-meta-row">
+              <span class="case-date">Máster UPM</span>
+            </div>
+            <h3 class="proj-card-title">Robot de rehabilitación de 3 GDL con movimiento de Codman</h3>
+            <p class="proj-card-desc">
+              Diseño de un robot de rehabilitación de 3 grados de libertad orientado al movimiento de Codman, incorporando control robusto y simulación física en MuJoCo.
+            </p>
+            <ul class="tag-row" aria-label="Tecnologías del proyecto">
+              <li class="tag-chip">3 GDL</li>
+              <li class="tag-chip">Movimiento de Codman</li>
+              <li class="tag-chip">Control robusto</li>
+              <li class="tag-chip">MuJoCo</li>
+            </ul>
+          </article>
+
+          <article class="proj-card project-item" data-category="master" data-reveal>
+            <div class="case-meta-row">
+              <span class="case-date">Máster UPM</span>
+            </div>
+            <h3 class="proj-card-title">Robot de reparto con navegación en simulador Apolo</h3>
+            <p class="proj-card-desc">
+              Desarrollo de un robot de reparto con navegación autónoma en el simulador Apolo aplicando técnicas de inteligencia artificial.
+            </p>
+            <ul class="tag-row" aria-label="Tecnologías del proyecto">
+              <li class="tag-chip">Navegación</li>
+              <li class="tag-chip">Simulador Apolo</li>
+              <li class="tag-chip">IA</li>
+            </ul>
+          </article>
+
+          <article class="proj-card project-item" data-category="grado" data-reveal style="--delay: 80ms;">
+            <div class="case-meta-row">
+              <span class="case-date">Colaboración internacional</span>
+            </div>
+            <h3 class="proj-card-title">EINSTUDIO: European Interactive Industrial Design</h3>
+            <p class="proj-card-desc">
+              Participación en la 5ª edición del <em>Transnational Project Meeting</em> de EINSTUDIO (<em>European Interactive Industrial Design Studio</em>), trabajando en equipo internacional en diseño industrial interactivo.
+            </p>
+            <ul class="tag-row" aria-label="Etiquetas del proyecto">
+              <li class="tag-chip">Diseño industrial interactivo</li>
+              <li class="tag-chip">5ª Edición TPM</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="github-note" data-reveal>
+          <p>
+            En mi perfil público de GitHub (<a class="link" href="https://github.com/eduardougartealvarez-sketch" target="_blank" rel="noopener noreferrer">github.com/eduardougartealvarez-sketch</a>) tengo públicos este <a class="link" href="https://github.com/eduardougartealvarez-sketch/portfolio" target="_blank" rel="noopener noreferrer">portfolio</a> y el repositorio <a class="link" href="https://github.com/eduardougartealvarez-sketch/datos" target="_blank" rel="noopener noreferrer">datos</a> (Python). Los repositorios de los trabajos del máster son privados o están alojados en cuentas de compañeros.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Formación e idiomas (Oscuro #000000) -->
+    <section id="formacion" class="section section--full" data-theme="dark">
+      <div class="wrap">
+        <div class="split-layout">
+          <div class="split-aside" data-reveal>
+            <h2 class="section-title">Formación e idiomas</h2>
+          </div>
+
+          <div class="split-content">
+            <div class="edu-ledger">
+              <article class="edu-row" data-reveal>
+                <div>
+                  <h3 class="edu-degree">Máster en Robótica y Automatización</h3>
+                  <p class="edu-school">Universidad Politécnica de Madrid (UPM)</p>
+                </div>
+                <div class="edu-aside">
+                  <span class="edu-date">2026 – Presente</span>
+                  <span class="edu-grade">Madrid</span>
+                </div>
+              </article>
+
+              <article class="edu-row" data-reveal style="--delay: 80ms;">
+                <div>
+                  <h3 class="edu-degree">Grado en Ingeniería Robótica</h3>
+                  <p class="edu-school">Universidad de Alicante</p>
+                </div>
+                <div class="edu-aside">
+                  <span class="edu-date">2021 – 2026</span>
+                  <span class="edu-grade">Nota media: 7,45/10</span>
+                </div>
+              </article>
+
+              <article class="edu-row" data-reveal style="--delay: 140ms;">
+                <div>
+                  <h3 class="edu-degree">Idiomas</h3>
+                  <p class="edu-school">Castellano e Inglés</p>
+                  <p class="edu-detail">
+                    Castellano nativo. Inglés nivel C1 acreditado con el <em>Cambridge Certificate in Advanced English</em> (junio de 2026).
+                  </p>
+                  <div class="lang-inline">
+                    <div class="lang-item">
+                      <span class="lang-name">Castellano</span>
+                      <span class="lang-level">Nativo</span>
+                    </div>
+                    <div class="lang-item">
+                      <span class="lang-name">Inglés</span>
+                      <span class="lang-level">C1, Cambridge</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="edu-aside">
+                  <span class="edu-date">Jun. 2026</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Certificados (Claro #FFFFFF) -->
+    <section id="certificados" class="section" data-theme="light">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Certificados</h2>
+          <p class="section-lead">
+            Formación técnica y acreditaciones que he completado.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card" data-cert="nasa-space-apps" data-reveal>
+            <div class="cert-top">
+              <a
+                class="cert-media-link"
+                href="assets/cert-nasa.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-lightbox-title="Galactic Problem Solver: NASA Space Apps Challenge"
+                aria-label="Abrir certificado completo de NASA Space Apps Challenge Galactic Problem Solver"
+              >
+                <div class="cert-media-frame">
+                  <img
+                    src="assets/cert-nasa.jpg"
+                    alt="Certificado Galactic Problem Solver del NASA Space Apps Challenge Madrid 2026 a nombre de Eduardo Ugarte Álvarez"
+                    width="1240"
+                    height="958"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </a>
+              <div>
+                <div class="cert-meta">
+                  <span class="cert-scope">NASA Space Apps</span>
+                  <span class="cert-date">Nov. 2026</span>
+                </div>
+                <h3 class="cert-title">Galactic Problem Solver: NASA Space Apps Challenge</h3>
+                <p class="cert-issuer">NASA, Edición Madrid 2026</p>
+                <p class="cert-detail">
+                  Certificado de la edición 2026 (14 y 15 de noviembre), donde ganamos la sede de Madrid con IGNIS-SI y pasamos como Global Nominees.
+                </p>
+              </div>
+            </div>
+            <div class="cert-foot">
+              <a class="link" href="assets/cert-nasa.jpg" target="_blank" rel="noopener noreferrer">
+                Ver certificado
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="cert-card" data-cert="tia-pro1" data-reveal style="--delay: 80ms;">
+            <div class="cert-top">
+              <a
+                class="cert-media-link"
+                href="assets/cert-tia-portal.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-lightbox-title="SITRAIN TIA Portal Programación 1 (TIA-PRO1)"
+                aria-label="Abrir certificado completo de SITRAIN TIA Portal Programación 1 (TIA-PRO1)"
+              >
+                <div class="cert-media-frame">
+                  <img
+                    src="assets/cert-tia-portal.jpg"
+                    alt="Certificado de participación en TIA Portal Programación 1 (TIA-PRO1) de Siemens a nombre de Eduardo Ugarte Álvarez"
+                    width="597"
+                    height="845"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </a>
+              <div>
+                <div class="cert-meta">
+                  <span class="cert-scope">Automatización</span>
+                  <span class="cert-date">Nov. 2026</span>
+                </div>
+                <h3 class="cert-title">SITRAIN TIA Portal Programación 1 (TIA-PRO1)</h3>
+                <p class="cert-issuer">Siemens, Tres Cantos</p>
+                <p class="cert-detail">
+                  Formación oficial de 16 horas en programación de sistemas SIMATIC S7 con STEP 7 en TIA Portal (bloques OB/FC/FB/DB, FBD/LAD y diagnóstico), completada en mis prácticas en Siemens Digital Industries.
+                </p>
+              </div>
+            </div>
+            <div class="cert-foot">
+              <a class="link" href="assets/cert-tia-portal.jpg" target="_blank" rel="noopener noreferrer">
+                Ver certificado
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="cert-card" data-cert="aesa-a1a3" data-reveal style="--delay: 140ms;">
+            <div class="cert-top">
+              <a
+                class="cert-media-link"
+                href="assets/cert-aesa-a1a3.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-lightbox-title="Piloto de dron: Categoría Abierta A1/A3 (AESA / EASA)"
+                aria-label="Abrir certificado completo de piloto de dron A1/A3 de AESA/EASA"
+              >
+                <div class="cert-media-frame">
+                  <img
+                    src="assets/cert-aesa-a1a3.jpg"
+                    alt="Certificado de superación de la formación en línea de piloto de dron categoría abierta A1/A3 de AESA y EASA a nombre de Eduardo Ugarte Álvarez"
+                    width="1174"
+                    height="830"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </a>
+              <div>
+                <div class="cert-meta">
+                  <span class="cert-scope">UAS / Drones</span>
+                  <span class="cert-date">Mar. 2026</span>
+                </div>
+                <h3 class="cert-title">Piloto de dron: Categoría Abierta A1/A3</h3>
+                <p class="cert-issuer">AESA / EASA</p>
+                <p class="cert-detail">
+                  Prueba de superación de la formación en línea como piloto a distancia en categoría abierta (subcategorías A1 y A3), vigente hasta marzo de 2031.
+                </p>
+              </div>
+            </div>
+            <div class="cert-foot">
+              <a class="link" href="assets/cert-aesa-a1a3.jpg" target="_blank" rel="noopener noreferrer">
+                Ver certificado
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="cert-ledger-row" data-cert="cambridge-c1" data-reveal>
+          <div>
+            <div class="cert-meta">
+              <span class="cert-scope">Idiomas, Nivel C1</span>
+              <span class="cert-date">Junio 2026</span>
+            </div>
+            <h3 class="cert-title">Cambridge Certificate in Advanced English</h3>
+            <p class="cert-issuer">Cambridge, Nivel C1</p>
+            <p class="cert-detail">
+              Acreditación oficial de nivel C1 de inglés por Cambridge.
+            </p>
+          </div>
+          <div class="cert-ledger-note">
+            <span>Sin imagen subida, disponible bajo solicitud</span>
+            <!-- Cuando suba la imagen o PDF a assets/, añadir aquí <a class="link" href="assets/..." target="_blank" rel="noopener noreferrer">Ver certificado</a> -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Herramientas y stack técnico (Oscuro #000000) -->
+    <section id="herramientas" class="section section--full" data-theme="dark">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">Herramientas y stack técnico</h2>
+        </div>
+
+        <div class="stack-matrix">
+          <div class="stack-row" data-reveal>
+            <h3 class="stack-name">Programación y simulación</h3>
+            <div class="stack-items">
+              <ul class="stack-pills">
+                <li class="stack-pill">Python</li>
+                <li class="stack-pill">C</li>
+                <li class="stack-pill">C++</li>
+                <li class="stack-pill">MATLAB</li>
+                <li class="stack-pill">RobotStudio</li>
+                <li class="stack-pill">TwinCAT</li>
+                <li class="stack-pill">TIA Portal (TIA-PRO1)</li>
+                <li class="stack-pill">ROS</li>
+                <li class="stack-pill">MuJoCo</li>
+                <li class="stack-pill">Simulador Apolo</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stack-row" data-reveal style="--delay: 80ms;">
+            <h3 class="stack-name">Robótica industrial, PLCs y control</h3>
+            <div class="stack-items">
+              <ul class="stack-pills">
+                <li class="stack-pill">Robots ABB (RAPID)</li>
+                <li class="stack-pill">Robots Fanuc</li>
+                <li class="stack-pill">PLCs Beckhoff</li>
+                <li class="stack-pill">PLCs Siemens</li>
+                <li class="stack-pill">PLCs Omron</li>
+                <li class="stack-pill">Sensores de fuerza y TCPs</li>
+                <li class="stack-pill">Ajuste de parámetros PID</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stack-row" data-reveal style="--delay: 140ms;">
+            <h3 class="stack-name">IA y visión por computador</h3>
+            <div class="stack-items">
+              <p class="stack-prose">
+                Detección de objetos, clases y poses con YOLO; integración de LLMs y VLMs (incluyendo ejecución local y arquitecturas híbridas con máquinas de estados); Deep Reinforcement Learning con Stable Baselines 3 y Gymnasium; y Visión Artificial y Deep Learning optimizando modelos CNN y MLP con Keras mediante ajuste fino de hiperparámetros y arquitecturas, Early Stopping, Dropout y comparativa de funciones de activación.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Contacto y footer (Claro #F5F5F7) -->
+  <footer id="contacto" class="closing" data-theme="light">
+    <div class="wrap">
+      <div class="closing-grid">
+        <div class="closing-copy" data-reveal>
+          <h2>Contacto</h2>
+          <p>
+            Si quieres escribirme por algún proyecto de robótica, automatización o inteligencia artificial, puedes hacerlo por correo o a través de LinkedIn y GitHub.
+          </p>
+          <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="closing-channels" data-reveal style="--delay: 90ms;">
+          <div class="channel-row">
+            <a class="channel-link" href="mailto:eduardougartealvarez@gmail.com">
+              <span class="channel-label">Correo electrónico</span>
+              <span class="channel-value">eduardougartealvarez@gmail.com</span>
+            </a>
+            <button
+              class="btn btn--ghost-theme channel-action"
+              type="button"
+              id="copy-email-btn"
+              data-email="eduardougartealvarez@gmail.com"
+            >
+              Copiar
+            </button>
+          </div>
+
+          <a
+            class="channel-row channel-row--link"
+            href="https://www.linkedin.com/in/eduardo-ugarte-%C3%A1lvarez-637906334"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="channel-row-meta">
+              <span class="channel-label">LinkedIn</span>
+              <span class="channel-value">eduardo-ugarte-álvarez</span>
+            </span>
+            <span class="channel-row-cta">
+              Abrir perfil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <a
+            class="channel-row channel-row--link"
+            href="https://github.com/eduardougartealvarez-sketch"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="channel-row-meta">
+              <span class="channel-label">GitHub</span>
+              <span class="channel-value">eduardougartealvarez-sketch</span>
+            </span>
+            <span class="channel-row-cta">
+              Abrir repositorios
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>Eduardo Ugarte Álvarez, Ampuero (Cantabria) y Madrid, 2026</span>
+        <a class="link" href="#perfil">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox-dialog" id="cert-lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <a class="link" id="lightbox-external" target="_blank" rel="noopener noreferrer">
+          Abrir original
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+        <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Cerrar vista ampliada">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-image" src="" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Entrada del hero */
+      if (!prefersReducedMotion) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            root.classList.add('is-entered', 'm-enter-done');
+          });
+        });
+      }
+
+      /* Scroll reveals con IntersectionObserver + respaldo seguro */
+      var revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (revealItems.length > 0) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          revealItems.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        } else {
+          var revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+          );
+
+          revealItems.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) {
+              el.classList.add('is-visible');
+            } else {
+              revealObserver.observe(el);
+            }
+          });
+        }
+      }
+
+      /* Cambio adaptativo del header entre secciones claras y oscuras */
+      var header = document.getElementById('site-header');
+      var themedBands = Array.from(document.querySelectorAll('[data-theme]'));
+
+      function syncHeaderTheme() {
+        if (!header || themedBands.length === 0) return;
+        var probeY = 26;
+        var activeTheme = 'dark';
+        for (var i = 0; i < themedBands.length; i++) {
+          var rect = themedBands[i].getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            activeTheme = themedBands[i].getAttribute('data-theme') || 'dark';
+            break;
+          }
+        }
+        header.classList.toggle('is-dark', activeTheme === 'dark');
+        header.classList.toggle('is-light', activeTheme === 'light');
+      }
+
+      syncHeaderTheme();
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function () {
+          syncHeaderTheme();
+          scrollTicking = false;
+        });
+      }, { passive: true });
+      window.addEventListener('resize', syncHeaderTheme, { passive: true });
+
+      /* Menú móvil accesible */
+      var menuToggle = document.querySelector('.menu-toggle');
+      var navList = document.getElementById('menu-principal');
+      var navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+
+      function setMenuOpen(open) {
+        if (!menuToggle || !navList) return;
+        navList.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute(
+          'aria-label',
+          open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+        );
+      }
+
+      if (menuToggle && navList) {
+        menuToggle.addEventListener('click', function () {
+          setMenuOpen(!navList.classList.contains('open'));
+        });
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && navList.classList.contains('open')) {
+            setMenuOpen(false);
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* Resaltado de sección activa en la barra */
+      var sections = Array.from(document.querySelectorAll('main section[id], footer[id]'));
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        var navObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                if (link.getAttribute('href') === '#' + id) {
+                  link.setAttribute('aria-current', 'true');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+              });
+            });
+          },
+          { rootMargin: '-32% 0px -56% 0px' }
+        );
+
+        sections.forEach(function (section) {
+          navObserver.observe(section);
+        });
+      }
+
+      /* Revelado fotográfico de IGNIS-SI */
+      var developFrames = Array.from(document.querySelectorAll('[data-develop]'));
+      if (developFrames.length > 0) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          developFrames.forEach(function (frame) {
+            frame.setAttribute('data-develop', 'done');
+          });
+        } else {
+          var developObserver = new IntersectionObserver(
+            function (entries, observer) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.setAttribute('data-develop', 'done');
+                observer.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.2 }
+          );
+
+          developFrames.forEach(function (frame) {
+            developObserver.observe(frame);
+          });
+        }
+      }
+
+      /* Filtro de proyectos */
+      var filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      var projectItems = Array.from(document.querySelectorAll('.project-item'));
+      var showcaseList = document.getElementById('projects-showcase');
+      var secondaryGrid = document.getElementById('projects-grid-secondary');
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var filter = button.getAttribute('data-filter');
+
+          filterButtons.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(btn === button));
+          });
+
+          projectItems.forEach(function (item) {
+            var category = item.getAttribute('data-category');
+            var visible = filter === 'todos' || category === filter;
+            item.hidden = !visible;
+            if (visible) {
+              item.classList.add('is-visible');
+            }
+          });
+
+          if (showcaseList) {
+            var visibleInShowcase = showcaseList.querySelectorAll('.project-item:not([hidden])').length;
+            showcaseList.hidden = visibleInShowcase === 0;
+          }
+
+          if (secondaryGrid) {
+            var visibleInSecondary = secondaryGrid.querySelectorAll('.project-item:not([hidden])').length;
+            secondaryGrid.hidden = visibleInSecondary === 0;
+          }
+        });
+      });
+
+      /* Lightbox accesible de certificados */
+      var lightbox = document.getElementById('cert-lightbox');
+      var lightboxImg = document.getElementById('lightbox-image');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxExternal = document.getElementById('lightbox-external');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var certMediaLinks = Array.from(document.querySelectorAll('.cert-media-link'));
+
+      if (
+        lightbox &&
+        typeof lightbox.showModal === 'function' &&
+        lightboxImg &&
+        lightboxCaption &&
+        lightboxExternal &&
+        lightboxClose
+      ) {
+        var lastTrigger = null;
+
+        certMediaLinks.forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            event.preventDefault();
+            var href = link.getAttribute('href');
+            var img = link.querySelector('img');
+            var title = link.getAttribute('data-lightbox-title') || (img ? img.alt : 'Certificado');
+            if (!href) return;
+
+            lastTrigger = link;
+            lightboxImg.src = href;
+            lightboxImg.alt = img ? img.alt : title;
+            lightboxCaption.textContent = title;
+            lightboxExternal.href = href;
+            lightbox.showModal();
+          });
+        });
+
+        function closeLightbox() {
+          if (lightbox.open) {
+            lightbox.close();
+          }
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) {
+            closeLightbox();
+          }
+        });
+
+        lightbox.addEventListener('close', function () {
+          lightboxImg.src = '';
+          lightboxExternal.removeAttribute('href');
+          if (lastTrigger) {
+            lastTrigger.focus();
+            lastTrigger = null;
+          }
+        });
+      }
+
+      /* Copiar correo al portapapeles */
+      var copyBtn = document.getElementById('copy-email-btn');
+      var feedback = document.getElementById('copy-feedback');
+
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email') || '';
+          if (!email) return;
+
+          function showSuccess() {
+            feedback.textContent = 'Correo copiado al portapapeles.';
+            copyBtn.textContent = 'Copiado';
+            window.setTimeout(function () {
+              feedback.textContent = '';
+              copyBtn.textContent = 'Copiar';
+            }, 2500);
+          }
+
+          function fallbackCopy() {
+            var textarea = document.createElement('textarea');
+            textarea.value = email;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'absolute';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand('copy');
+              showSuccess();
+            } catch (_err) {
+              feedback.textContent = 'Dirección: ' + email;
+            }
+            document.body.removeChild(textarea);
+          }
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(showSuccess).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
